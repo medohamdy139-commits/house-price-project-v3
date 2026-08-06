@@ -1,26 +1,23 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --primary-glow: conic-gradient(from 180deg at 50% 50%, #2a8af6 0deg, #a853ba 180deg, #e92a67 360deg);
-  --secondary-glow: radial-gradient(rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+  --bg-color: #f7f9fc;
+  --bg-gradient: linear-gradient(135deg, #f7f9fc 0%, #e2e8f0 100%);
   
-  --bg-color: #0b0c10;
-  --bg-gradient: linear-gradient(135deg, #0b0c10 0%, #1f2833 100%);
+  --text-main: #1e293b;
+  --text-muted: #64748b;
   
-  --text-main: #ffffff;
-  --text-muted: #c5c6c7;
+  --card-bg: #ffffff;
+  --card-border: rgba(0, 0, 0, 0.05);
+  --card-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
   
-  --card-bg: rgba(25, 26, 31, 0.6);
-  --card-border: rgba(255, 255, 255, 0.08);
-  --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --primary-color: #3b82f6;
+  --primary-hover: #2563eb;
   
-  --primary-color: #45f3ff;
-  --primary-hover: #00d2ff;
+  --accent-color: #8b5cf6;
+  --error-color: #ef4444;
   
-  --accent-color: #a853ba;
-  --error-color: #ff3366;
-  
-  --font-family: 'Outfit', sans-serif;
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
 * {
@@ -33,7 +30,6 @@
 body {
   background: var(--bg-color);
   background-image: var(--bg-gradient);
-  background-attachment: fixed;
   color: var(--text-main);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
@@ -41,49 +37,48 @@ body {
   overflow-x: hidden;
 }
 
-/* Dynamic Animated Background Blobs */
+/* Light Mode Soft Background Orbs */
 body::before, body::after {
   content: '';
   position: fixed;
   z-index: -1;
-  filter: blur(100px);
-  opacity: 0.5;
+  filter: blur(120px);
+  opacity: 0.6;
   border-radius: 50%;
-  animation: pulse 10s infinite alternate ease-in-out;
+  animation: float 15s infinite alternate ease-in-out;
 }
 
 body::before {
   top: -10%;
   left: -10%;
-  width: 50vw;
-  height: 50vw;
-  background: radial-gradient(circle, rgba(168,83,186,0.3) 0%, rgba(0,0,0,0) 70%);
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(255,255,255,0) 70%);
 }
 
 body::after {
   bottom: -10%;
   right: -10%;
-  width: 40vw;
-  height: 40vw;
-  background: radial-gradient(circle, rgba(69,243,255,0.2) 0%, rgba(0,0,0,0) 70%);
-  animation-delay: -5s;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(255,255,255,0) 70%);
+  animation-delay: -7s;
 }
 
-@keyframes pulse {
-  0% { transform: scale(1); opacity: 0.3; }
-  100% { transform: scale(1.2); opacity: 0.6; }
+@keyframes float {
+  0% { transform: translateY(0) scale(1); opacity: 0.4; }
+  100% { transform: translateY(-20px) scale(1.1); opacity: 0.7; }
 }
 
 h1, h2, h3, h4 {
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
-/* Glassmorphism utility */
+/* Modern Card utility */
 .glass {
   background: var(--card-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--card-border);
   box-shadow: var(--card-shadow);
-  border-radius: 16px;
+  border-radius: 24px;
 }
