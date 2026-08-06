@@ -26,7 +26,28 @@ house-price-project/
 
 ## 🛠️ Setup Instructions
 
-### 1. Backend Setup
+### 🚀 Quick Start (Recommended)
+
+**Option 1: Using the provided script (Windows)**
+Just double-click the `start.bat` file in the root folder, or run it from the terminal:
+```bash
+.\start.bat
+```
+This will automatically open two new terminal windows, start both the backend and frontend servers, and make them ready to use.
+
+**Option 2: Using Docker**
+If you have Docker installed, you can start the entire stack with a single command:
+```bash
+docker-compose up --build
+```
+
+---
+
+### Manual Setup
+
+If you prefer to start them manually:
+
+#### 1. Backend Setup
 ```bash
 cd backend
 # Create and activate virtual environment
